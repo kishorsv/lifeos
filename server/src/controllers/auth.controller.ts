@@ -5,6 +5,7 @@ import * as authService from '../services/auth.service.js';
 import { env } from '../config/env.js';
 import { badRequest, unauthorized } from '../utils/errors.js';
 import { query } from '../config/db.js';
+import { logActivity } from '../models/activity.model.js';
 
 const meta = (req: Request) => ({ userAgent: req.headers['user-agent'], ip: req.ip });
 
@@ -94,7 +95,12 @@ export const changePassword = asyncHandler(async (req: Request, res: Response) =
   const { currentPassword, newPassword } = req.body;
   const bcrypt = await import('bcryptjs');
   const rows = await query(`SELECT password_hash FROM users WHERE id = $1`, [req.user!.id]);
-  if (!rows.rows[0] || !(await bcrypt.compare(currentPassword, rows.rows[0].password_hash))) {
+  const hash: string | null = rows.rows[0]?.password_hash ?? null;
+  if (!hash) {
+    // OAuth-only account has no local password to verify against.
+    throw badRequest('This account signs in with Google and has no password set.', 'NO_PASSWORD');
+  }
+  if (!(await bcrypt.compare(currentPassword, hash))) {
     throw badRequest('Current password is incorrect.', 'WRONG_PASSWORD');
   }
   await query(`UPDATE users SET password_hash = $1 WHERE id = $2`, [
@@ -102,6 +108,7 @@ export const changePassword = asyncHandler(async (req: Request, res: Response) =
     req.user!.id,
   ]);
   await query(`UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL`, [req.user!.id]);
+  await logActivity(req.user!.id, 'password.changed', {});
   clearRefreshCookie(res);
   res.json({ success: true });
 });
