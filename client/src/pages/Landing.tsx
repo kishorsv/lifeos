@@ -1,5 +1,6 @@
 import { SiteNav } from '@/components/layout/SiteNav';
 import { Footer } from '@/components/layout/Footer';
+import { AuroraBackground } from '@/components/ui/AuroraBackground';
 import { Hero } from '@/components/landing/Hero';
 import { Features } from '@/components/landing/Features';
 import { Showcase } from '@/components/landing/Showcase';
@@ -12,6 +13,7 @@ import { CTA } from '@/components/landing/CTA';
 export function Landing() {
   return (
     <>
+      <AuroraBackground className="fixed inset-0" />
       <SiteNav />
       <main>
         <Hero />

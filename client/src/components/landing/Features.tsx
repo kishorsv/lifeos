@@ -66,8 +66,23 @@ export function Features() {
                 hidden: { opacity: 0, y: 20 },
                 show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
               })}
+              onMouseMove={(e) => {
+                const el = e.currentTarget;
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--spot-x', `${e.clientX - r.left}px`);
+                el.style.setProperty('--spot-y', `${e.clientY - r.top}px`);
+              }}
               className="group relative overflow-hidden rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5"
             >
+              {/* Cursor spotlight — pure CSS radial gradient driven by --spot-x/--spot-y */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{
+                  background:
+                    'radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), hsl(var(--primary) / 0.09), transparent 65%)',
+                }}
+              />
               <div className="absolute right-0 top-0 h-24 w-24 -translate-y-10 translate-x-10 rounded-full bg-primary/10 blur-2xl transition-opacity duration-300 group-hover:opacity-100" aria-hidden />
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-primary/15 bg-primary/5 text-primary transition-transform duration-300 group-hover:scale-110">
                 <f.icon className="h-6 w-6" />

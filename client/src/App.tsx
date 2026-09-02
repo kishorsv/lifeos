@@ -74,6 +74,11 @@ function SuspenseWrap({ children }: { children: ReactNode }) {
   return <Suspense fallback={<PageLoader />}>{children}</Suspense>;
 }
 
+/** Soft fade/slide when a public page mounts (pure CSS, GPU-only). */
+function PageFade({ children }: { children: ReactNode }) {
+  return <div className="animate-page-in">{children}</div>;
+}
+
 export default function App() {
   return (
     <>
@@ -81,17 +86,17 @@ export default function App() {
       <SuspenseWrap>
         <Routes>
           {/* Public marketing site */}
-          <Route path="/" element={<Landing />} />
-          <Route path="/pricing" element={<Landing />} />
+          <Route path="/" element={<PageFade><Landing /></PageFade>} />
+          <Route path="/pricing" element={<PageFade><Landing /></PageFade>} />
 
           {/* Auth pages (redirect away if already signed in) */}
           <Route element={<RedirectIfAuthed />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/login" element={<PageFade><Login /></PageFade>} />
+            <Route path="/register" element={<PageFade><Register /></PageFade>} />
+            <Route path="/forgot-password" element={<PageFade><ForgotPassword /></PageFade>} />
+            <Route path="/reset-password" element={<PageFade><ResetPassword /></PageFade>} />
           </Route>
-          <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/verify-email" element={<PageFade><VerifyEmail /></PageFade>} />
           <Route path="/auth/callback" element={<OAuthCallback />} />
 
           {/* Protected dashboard */}
@@ -110,8 +115,8 @@ export default function App() {
             </Route>
           </Route>
 
-          <Route path="/500" element={<ServerError />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/500" element={<PageFade><ServerError /></PageFade>} />
+          <Route path="*" element={<PageFade><NotFound /></PageFade>} />
         </Routes>
       </SuspenseWrap>
     </>
