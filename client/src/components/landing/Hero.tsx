@@ -113,11 +113,12 @@ function BrowserFrame() {
             {[42, 58, 40, 72, 65, 88, 96].map((h, i) => (
               <motion.div
                 key={i}
-                initial={{ height: 0 }}
-                whileInView={{ height: `${h}%` }}
+                initial={{ scaleY: 0 }}
+                whileInView={{ scaleY: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="flex-1 rounded-t-md bg-gradient-to-t from-primary/70 to-accent/80"
+                style={{ height: `${h}%`, transformOrigin: 'bottom' }}
+                className="flex-1 rounded-t-md bg-gradient-to-t from-primary/70 to-accent/80 will-change-transform"
               />
             ))}
           </div>

@@ -102,3 +102,61 @@ export const http = {
 };
 
 export default http;
+
+/* ============================================================
+   Tiny GET cache: TTL + in-flight de-duplication.
+   Makes back-navigation instant (cached pages render without
+   waiting on the network) and collapses duplicate concurrent
+   requests (e.g. Topbar bell + Overview both fetching
+   /notifications on dashboard mount).
+   ============================================================ */
+
+interface CacheEntry {
+  at: number;
+  data?: unknown;
+  promise?: Promise<unknown>;
+}
+
+const cache = new Map<string, CacheEntry>();
+export const API_CACHE_TTL = 20_000; // 20s freshness window
+
+export function cachedGet<T>(path: string, ttl: number = API_CACHE_TTL): Promise<T> {
+  const hit = cache.get(path);
+  if (hit) {
+    if (hit.data !== undefined && Date.now() - hit.at < ttl) {
+      return Promise.resolve(hit.data as T);
+    }
+    // Fresh enough to share an in-flight request, or a refetch is already running.
+    if (hit.promise) return hit.promise as Promise<T>;
+  }
+
+  const promise = http
+    .get<T>(path)
+    .then((data) => {
+      cache.set(path, { at: Date.now(), data });
+      return data;
+    })
+    .catch((err: unknown) => {
+      cache.delete(path); // don't cache failures
+      throw err;
+    });
+
+  cache.set(path, { at: hit?.at ?? 0, promise });
+  return promise;
+}
+
+/** Drop cached GETs whose path starts with any of the given prefixes. */
+export function invalidateApi(...prefixes: string[]): void {
+  if (prefixes.length === 0) {
+    cache.clear();
+    return;
+  }
+  for (const key of [...cache.keys()]) {
+    if (prefixes.some((p) => key === p || key.startsWith(p))) cache.delete(key);
+  }
+}
+
+/** Drop everything (e.g. on logout / account switch). */
+export function clearApiCache(): void {
+  cache.clear();
+}

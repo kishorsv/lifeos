@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
@@ -32,6 +33,8 @@ app.use(
   }),
 );
 
+// gzip every response (JSON payloads shrink ~70% — big win on slow mobile links)
+app.use(compression());
 app.use(express.json({ limit: '256kb' }));
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());

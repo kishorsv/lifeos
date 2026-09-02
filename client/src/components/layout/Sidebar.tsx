@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   BarChart3,
@@ -13,17 +13,19 @@ import {
 } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { Avatar } from '@/components/ui/avatar';
+import { FastLink } from '@/components/ui/FastLink';
 import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
+import type { RouteKey } from '@/lib/prefetch';
 
-const items = [
-  { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/dashboard/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/dashboard/pipeline', label: 'Pipeline', icon: KanbanSquare },
-  { to: '/dashboard/tasks', label: 'Tasks', icon: CheckSquare },
-  { to: '/dashboard/activity', label: 'Activity', icon: Activity },
-  { to: '/dashboard/profile', label: 'Profile', icon: User },
-  { to: '/dashboard/settings', label: 'Settings', icon: Settings },
+const items: { to: string; label: string; icon: typeof LayoutDashboard; end?: boolean; route: RouteKey }[] = [
+  { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true, route: 'overview' },
+  { to: '/dashboard/analytics', label: 'Analytics', icon: BarChart3, route: 'analytics' },
+  { to: '/dashboard/pipeline', label: 'Pipeline', icon: KanbanSquare, route: 'pipeline' },
+  { to: '/dashboard/tasks', label: 'Tasks', icon: CheckSquare, route: 'tasks' },
+  { to: '/dashboard/activity', label: 'Activity', icon: Activity, route: 'activity' },
+  { to: '/dashboard/profile', label: 'Profile', icon: User, route: 'profile' },
+  { to: '/dashboard/settings', label: 'Settings', icon: Settings, route: 'settings' },
 ];
 
 export function Sidebar({ mobileOpen, onCloseMobile }: { mobileOpen: boolean; onCloseMobile: () => void }) {
@@ -52,10 +54,11 @@ export function Sidebar({ mobileOpen, onCloseMobile }: { mobileOpen: boolean; on
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
         {items.map((item) => (
-          <NavLink
+          <FastLink
             key={item.to}
             to={item.to}
             end={item.end}
+            prefetch={item.route}
             onClick={onCloseMobile}
             className={({ isActive }) =>
               cn(
@@ -66,14 +69,15 @@ export function Sidebar({ mobileOpen, onCloseMobile }: { mobileOpen: boolean; on
               )
             }
           >
-            <item.icon className="h-4.5 w-4.5 h-[18px] w-[18px]" />
+            <item.icon className="h-[18px] w-[18px]" />
             {item.label}
-          </NavLink>
+          </FastLink>
         ))}
 
         {isAdmin && (
-          <NavLink
+          <FastLink
             to="/dashboard/admin"
+            prefetch="admin"
             onClick={onCloseMobile}
             className={({ isActive }) =>
               cn(
@@ -84,7 +88,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: { mobileOpen: boolean; on
           >
             <Shield className="h-[18px] w-[18px]" />
             Admin
-          </NavLink>
+          </FastLink>
         )}
       </nav>
 

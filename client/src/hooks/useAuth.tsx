@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { authApi } from '@/services/auth';
 import { usersApi } from '@/services/users';
-import { refreshAccessToken, setAccessToken } from '@/services/api';
+import { refreshAccessToken, setAccessToken, clearApiCache } from '@/services/api';
 import type { Profile, Settings, User } from '@/types';
 
 export interface FullUser extends User {
@@ -64,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string, remember?: boolean) => {
+      clearApiCache(); // new session → fresh data
       const session = await authApi.login({ email, password, remember });
       setUser(toFull(session.user));
     },
@@ -71,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const register = useCallback(async (name: string, email: string, password: string) => {
+    clearApiCache(); // new session → fresh data
     const session = await authApi.register({ name, email, password });
     setUser(toFull(session.user));
   }, []);
@@ -79,6 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await authApi.logout();
     } finally {
+      clearApiCache(); // never leak the previous account's cached data
       setUser(null);
       setAccessToken(null);
     }

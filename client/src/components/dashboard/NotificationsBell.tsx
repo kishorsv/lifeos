@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bell, CheckCheck, Trash2, Inbox } from 'lucide-react';
 import { notificationsApi } from '@/services/features';
+import { invalidateApi } from '@/services/api';
 import { timeAgo, cn } from '@/lib/utils';
 import type { AppNotification } from '@/types';
 
@@ -39,12 +40,14 @@ export function NotificationsBell() {
 
   const markAllRead = async () => {
     await notificationsApi.markAllRead();
+    invalidateApi('/notifications');
     setItems((prev) => prev.map((n) => ({ ...n, read: true })));
     setUnread(0);
   };
 
   const remove = async (id: string) => {
     await notificationsApi.remove(id);
+    invalidateApi('/notifications');
     setItems((prev) => prev.filter((n) => n.id !== id));
   };
 

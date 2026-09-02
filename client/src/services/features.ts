@@ -1,20 +1,32 @@
-import http from './api';
+import http, { cachedGet, invalidateApi } from './api';
 import type { AnalyticsResponse } from '@/types';
 import type { AppNotification, ActivityEntry } from '@/types';
 
 export const analyticsApi = {
-  get: (days = 30) => http.get<AnalyticsResponse>(`/analytics?days=${days}`),
+  get: (days = 30) => cachedGet<AnalyticsResponse>(`/analytics?days=${days}`),
 };
 
 export const notificationsApi = {
-  list: () => http.get<{ notifications: AppNotification[]; unreadCount: number }>('/notifications'),
-  markRead: (id: string) => http.patch<{ notification: AppNotification }>(`/notifications/${id}/read`),
-  markAllRead: () => http.patch<{ success: boolean }>('/notifications/read-all'),
-  remove: (id: string) => http.del<{ success: boolean }>(`/notifications/${id}`),
+  list: () => cachedGet<{ notifications: AppNotification[]; unreadCount: number }>('/notifications'),
+  markRead: (id: string) =>
+    http.patch<{ notification: AppNotification }>(`/notifications/${id}/read`).then((r) => {
+      invalidateApi('/notifications');
+      return r;
+    }),
+  markAllRead: () =>
+    http.patch<{ success: boolean }>('/notifications/read-all').then((r) => {
+      invalidateApi('/notifications');
+      return r;
+    }),
+  remove: (id: string) =>
+    http.del<{ success: boolean }>(`/notifications/${id}`).then((r) => {
+      invalidateApi('/notifications');
+      return r;
+    }),
 };
 
 export const activityApi = {
-  list: (limit = 30) => http.get<{ activity: ActivityEntry[] }>(`/activity?limit=${limit}`),
+  list: (limit = 30) => cachedGet<{ activity: ActivityEntry[] }>(`/activity?limit=${limit}`),
 };
 
 export interface AdminUser {
