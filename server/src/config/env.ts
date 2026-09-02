@@ -22,6 +22,12 @@ const envSchema = z.object({
   RATE_LIMIT_WINDOW_MS: z.coerce.number().default(60_000),
   RATE_LIMIT_MAX: z.coerce.number().default(120),
   AUTH_RATE_LIMIT_MAX: z.coerce.number().default(10),
+  // LifeOS 3.0 — AI provider (any OpenAI-compatible endpoint; optional:
+  // without a key the deterministic LifeOS Brain handles everything)
+  AI_API_KEY: z.string().default(''),
+  AI_BASE_URL: z.string().default('https://api.openai.com/v1'),
+  AI_MODEL: z.string().default('gpt-4o-mini'),
+  AI_MAX_TOKENS: z.coerce.number().default(700),
 });
 
 const parsed = envSchema.safeParse(process.env);

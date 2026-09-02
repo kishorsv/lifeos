@@ -7,6 +7,8 @@ import analyticsRoutes from './analytics.routes.js';
 import notificationRoutes from './notification.routes.js';
 import activityRoutes from './activity.routes.js';
 import adminRoutes from './admin.routes.js';
+import lifeRoutes from './life.routes.js';
+import aiRoutes from './ai.routes.js';
 
 const router = Router();
 
@@ -22,5 +24,7 @@ router.use('/analytics', analyticsRoutes);
 router.use('/notifications', notificationRoutes);
 router.use('/activity', activityRoutes);
 router.use('/admin', adminRoutes);
+router.use('/life', lifeRoutes);
+router.use('/ai', aiRoutes);
 
 export default router;

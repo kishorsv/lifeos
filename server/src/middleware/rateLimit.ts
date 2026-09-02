@@ -18,3 +18,12 @@ export const authLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too many attempts. Try again in a minute.', code: 'RATE_LIMITED' },
 });
+
+/** Limiter for AI endpoints (LLM calls are expensive). */
+export const aiLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 20,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'AI rate limit reached. Try again in a minute.', code: 'RATE_LIMITED' },
+});
