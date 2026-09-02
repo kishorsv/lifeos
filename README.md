@@ -185,15 +185,20 @@ plus an httpOnly `refresh_token` cookie scoped to `/api/auth`.
 
 | Command | What it does |
 |---|---|
-| `npm run setup` | Install all dependencies |
+| `npm install` | Install all dependencies (npm workspaces — covers `client/` + `server/`) |
 | `npm run dev` | Run server + client concurrently |
 | `npm run typecheck` | Typecheck both packages |
 | `npm run build` | Build server + client for production |
 | `npm run seed` | Seed demo data |
+| `npm start` | Start the built API (`server/dist/server.js`) |
 
 ---
 
 ## ☁️ Deployment
+
+> **Monorepo note:** this repo is an **npm workspace** — one `npm install` at the root
+> installs dependencies for `client/` and `server/` as well, so `npm run build` works
+> from the repo root on any CI/deploy platform (no `tsc: command not found`).
 
 ### Vercel (frontend)
 
