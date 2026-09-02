@@ -1,36 +1,262 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LifeOS — Premium Productivity & CRM Workspace
 
-## Getting Started
+A production-ready, full-stack SaaS starter kit: a **CRM pipeline** + **task management** app with
+authentication, analytics, notifications, an admin panel, and a premium marketing site.
 
-First, run the development server:
+Built with a modern stack, and intentionally **rebrandable** — every color, font and label is
+driven by a small set of design tokens.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Features
+
+| Area | What's included |
+|---|---|
+| **Auth** | Register, login, logout, forgot/reset password, email verification, Google OAuth (optional), remember-me, session refresh rotation, httpOnly secure cookies |
+| **CRM core** | Contact pipeline with 5 stages, deal values, tags, notes, full CRUD, search, stage-advance dropdown |
+| **Tasks** | Full CRUD, priorities, due dates, link to contacts, complete toggle, filters |
+| **Analytics** | Pipeline breakdown, activity trends, performance summary (Recharts) |
+| **Dashboard** | Overview with real stats, activity feed, notifications bell, theme toggle, profile, settings |
+| **Admin panel** | System stats, user management, role assignment, global activity (role-protected) |
+| **Marketing site** | Hero, features, showcase, how-it-works, stats, testimonials, pricing with monthly/yearly toggle |
+| **Polish** | Framer Motion scroll reveals (respects `prefers-reduced-motion`), skeleton loaders, toasts, empty/loading/error states, 404/500 pages |
+
+---
+
+## 🧰 Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, shadcn-style UI components, Lucide icons, Framer Motion, Recharts, sonner, React Router
+- **Backend:** Node.js, Express, TypeScript, zod validation, bcrypt, JWT (access + rotating refresh), express-rate-limit, helmet, CORS
+- **Database:** PostgreSQL (normalized, 11 tables), parameterized queries, `citext`, triggers for `updated_at`
+- **Security:** passwords hashed (bcrypt, cost 12), tokens hashed at rest (sha-256), httpOnly cookies, role-based access, input validation, rate limiting
+
+---
+
+## 📁 Project Structure
+
+```text
+lifeos-ai/
+├── client/                    # React + Vite frontend
+│   ├── public/                # favicon, robots.txt, sitemap.xml
+│   └── src/
+│       ├── components/
+│       │   ├── ui/            # Button, Card, Dialog, Input, Select, Switch, Badge, Avatar, Skeleton, Logo…
+│       │   ├── layout/        # SiteNav, Footer, DashboardLayout, Sidebar, Topbar, AuthLayout
+│       │   ├── landing/       # Hero, Features, Showcase, HowItWorks, Stats, Testimonials, Pricing, CTA
+│       │   └── dashboard/     # NotificationsBell, ContactFormDialog, common helpers
+│       ├── pages/             # Landing, Login, Register, ForgotPassword, ResetPassword, VerifyEmail, OAuthCallback, NotFound, ServerError
+│       │   └── dashboard/     # Overview, Analytics, Pipeline, Tasks, Activity, Profile, Settings, Admin
+│       ├── hooks/             # useAuth (context), useTheme
+│       ├── services/          # api client (auto token refresh) + feature services
+│       ├── types/             # shared TypeScript models
+│       ├── lib/               # cn(), formatters, motion variants
+│       └── index.css          # design-system tokens (light + dark)
+│
+├── server/                    # Express + TypeScript backend
+│   └── src/
+│       ├── config/            # env schema, pg pool, mailer
+│       ├── controllers/       # auth, user, contact, task, analytics, notification, activity, admin
+│       ├── middleware/        # authenticate, requireAdmin, validate, rateLimit, error
+│       ├── models/            # activity model
+│       ├── routes/            # REST routers
+│       ├── schemas/           # zod request schemas
+│       ├── services/          # auth, token, email
+│       ├── utils/             # errors, cookies, asyncHandler
+│       ├── types/
+│       ├── server.ts
+│       └── seed.ts            # demo data seeder
+│
+├── database/
+│   └── schema.sql             # full PostgreSQL schema
+│
+├── .env.example               # root env reference (server + client)
+└── package.json               # workspace helper scripts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Prerequisites
 
-## Learn More
+- Node.js **18+** (24.x recommended)
+- PostgreSQL **14+** running locally
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Create the database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+psql -U postgres -c "CREATE DATABASE lifeos;"
+psql -U postgres -d lifeos -f database/schema.sql
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. Configure environment
 
-## Deploy on Vercel
+```bash
+# Server
+cp server/.env.example server/.env
+# update DATABASE_URL and generate a strong JWT_SECRET:
+#   node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Client (optional — only needed to override defaults)
+cp client/.env.example client/.env.local
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. Install & run
+
+```bash
+npm run setup        # installs root + client + server deps
+npm run dev          # runs server (4000) + client (5173) together
+```
+
+Open http://localhost:5173.
+
+### 5. Seed demo data (optional)
+
+```bash
+npm run seed
+# admin@lifeos.app / password123
+# demo@lifeos.app  / password123
+```
+
+---
+
+## 🔐 Environment Variables
+
+| Variable | Where | Required | Description |
+|---|---|---|---|
+| `DATABASE_URL` | server/.env | ✅ | PostgreSQL connection string |
+| `JWT_SECRET` | server/.env | ✅ | ≥32 char random secret |
+| `CLIENT_URL` | server/.env | server prod | Frontend origin for redirects |
+| `PORT` | server/.env | dev | API port (default 4000) |
+| `ACCESS_TOKEN_TTL` / `REFRESH_TOKEN_TTL` | server/.env | – | Token lifetimes (ms) |
+| `SMTP_HOST/PORT/USER/PASS/FROM` | server/.env | email | SMTP provider credentials |
+| `MAIL_ENABLED` | server/.env | email | `true` sends real email; `false` logs to console |
+| `GOOGLE_CLIENT_ID/SECRET/CALLBACK_URL` | server/.env | Google login | Google OAuth app credentials |
+| `CORS_ORIGINS` | server/.env | – | Comma-separated allowed origins |
+| `VITE_API_URL` | client/.env.local | prod | API base (`/api` via proxy in dev) |
+| `VITE_GOOGLE_CLIENT_ID` | client/.env.local | Google login | Mirrors server client id |
+
+> **Never commit `.env` files.** Only `.env.example` files are committed.
+
+---
+
+## 📡 API Reference
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/api/auth/register` | – | Create account + session |
+| POST | `/api/auth/login` | – | Sign in + session |
+| POST | `/api/auth/logout` | – | Revoke session |
+| POST | `/api/auth/refresh` | – | Rotate refresh token |
+| GET | `/api/auth/me` | ✅ | Current user + profile + settings |
+| POST | `/api/auth/verify-email/:token` | – | Verify email |
+| POST | `/api/auth/resend-verification` | ✅ | Resend verification email |
+| POST | `/api/auth/forgot-password` | – | Send reset link (no account enumeration) |
+| POST | `/api/auth/reset-password` | – | Reset with token |
+| POST | `/api/auth/change-password` | ✅ | Change own password |
+| GET | `/api/auth/google` & `/api/auth/google/callback` | – | Google OAuth flow |
+| GET | `/api/users/profile` | ✅ | Profile |
+| PATCH | `/api/users/profile` | ✅ | Update profile |
+| PATCH | `/api/users/settings` | ✅ | Update settings |
+| GET/POST | `/api/contacts` | ✅ | List / create contacts |
+| GET/PATCH/DELETE | `/api/contacts/:id` | ✅ | Read / update / delete contact |
+| GET | `/api/contacts/pipeline/summary` | ✅ | Stage aggregates |
+| GET/POST | `/api/tasks` | ✅ | List / create tasks |
+| GET/PATCH/DELETE | `/api/tasks/:id` | ✅ | Read / update / delete task |
+| GET | `/api/analytics?days=30` | ✅ | Charts + summary data |
+| GET | `/api/notifications` | ✅ | List notifications + unread count |
+| PATCH | `/api/notifications/read-all` | ✅ | Mark all read |
+| PATCH | `/api/notifications/:id/read` | ✅ | Mark one read |
+| DELETE | `/api/notifications/:id` | ✅ | Delete notification |
+| GET | `/api/activity` | ✅ | Recent activity feed |
+| GET | `/api/admin/stats` | ✅ admin | System stats |
+| GET | `/api/admin/users` | ✅ admin | List/search users |
+| PATCH | `/api/admin/users/:id/role` | ✅ admin | Change role |
+| DELETE | `/api/admin/users/:id` | ✅ admin | Delete user |
+| GET | `/api/admin/activity` | ✅ admin | Global activity feed |
+| GET | `/api/health` | – | Health check |
+
+All JSON. Errors return `{ error, code, details? }`. Auth uses `Authorization: Bearer <accessToken>`
+plus an httpOnly `refresh_token` cookie scoped to `/api/auth`.
+
+---
+
+## 🧪 Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run setup` | Install all dependencies |
+| `npm run dev` | Run server + client concurrently |
+| `npm run typecheck` | Typecheck both packages |
+| `npm run build` | Build server + client for production |
+| `npm run seed` | Seed demo data |
+
+---
+
+## ☁️ Deployment
+
+### Vercel (frontend)
+
+1. Push the repo to GitHub.
+2. In Vercel, add the project. Root: `client`, framework: **Vite**.
+3. Set `VITE_API_URL` to your deployed API origin.
+
+### Render / Railway / Fly (PostgreSQL + API)
+
+1. Provision PostgreSQL and copy the connection string into `DATABASE_URL`.
+2. Apply schema: `psql <DATABASE_URL> -f database/schema.sql`.
+3. Deploy `server/` with build `npm run build` and start `npm start`.
+4. Set `NODE_ENV=production`, `MAIL_ENABLED=true` + SMTP creds, strong `JWT_SECRET`,
+   and the client origin in `CORS_ORIGINS` + `CLIENT_URL`.
+
+> In production the client needs `VITE_API_URL` pointing at the API and the server's
+> `CORS_ORIGINS` must list the client origin.
+
+---
+
+## 🔒 Security Checklist
+
+- [x] Passwords hashed with bcrypt (cost 12) — never stored in plain text
+- [x] JWT access tokens; refresh tokens stored hashed (sha-256) with rotation & revocation
+- [x] httpOnly + SameSite cookies; `secure` flag in production
+- [x] Rate limiting (global + stricter auth limiter)
+- [x] zod validation on every mutating request
+- [x] Parameterized SQL everywhere (injection-safe)
+- [x] helmet security headers + strict CORS allow-list
+- [x] Role-based authorization on admin routes
+- [x] No account enumeration on password reset
+- [x] `.env` secrets excluded via `.gitignore`
+- [x] Graceful shutdown + centralized error handling
+
+---
+
+## 🧩 Feature Checklist
+
+- ✅ Email/password auth with full lifecycle
+- ✅ Email verification flow
+- ✅ Password reset flow (60-min tokens)
+- ✅ Optional Google login
+- ✅ Protected routes + session refresh
+- ✅ CRM pipeline CRUD + search
+- ✅ Task CRUD + filters + complete toggle
+- ✅ Real analytics from DB
+- ✅ Notifications (unread badge, mark read, dismiss)
+- ✅ Profile + settings persistence
+- ✅ Admin panel with role guard
+- ✅ Responsive from 375px to 1440px+
+- ✅ Reduced-motion support
+- ✅ Loading / empty / error / success states
+
+---
+
+## 🎨 Rebranding
+
+Edit `client/src/index.css` — the `:root` / `.dark` HSL variables control all colors
+(brand primary, accent, backgrounds, surfaces). Update `client/public/favicon.svg`,
+the footer, and copy text to match your brand. The name is rendered by
+`client/src/components/ui/logo.tsx`.
+
+---
+
+*Built as a premium full-stack starter. Replace placeholder copy, testimonials, and demo
+accounts before launching publicly.*
