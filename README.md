@@ -200,22 +200,27 @@ plus an httpOnly `refresh_token` cookie scoped to `/api/auth`.
 > installs dependencies for `client/` and `server/` as well, so `npm run build` works
 > from the repo root on any CI/deploy platform (no `tsc: command not found`).
 
+### Render (API + PostgreSQL) — Blueprint
+
+1. Render Dashboard → **New + → Blueprint** → select this repo → **Apply**.
+   `render.yaml` provisions `lifeos-api` and a free `lifeos-db`, auto-wiring
+   `DATABASE_URL` and a generated `JWT_SECRET`.
+2. Apply the schema from your machine (no psql required):
+   `$env:DATABASE_URL = "<lifeos-db External Database URL>"; cd server; node scripts/apply-schema.mjs`
+3. Copy the API URL (e.g. `https://lifeos-api.onrender.com`).
+
 ### Vercel (frontend)
 
-1. Push the repo to GitHub.
-2. In Vercel, add the project. Root: `client`, framework: **Vite**.
-3. Set `VITE_API_URL` to your deployed API origin.
+1. Vercel → **Add New → Project** → import this repo.
+2. Set **Root Directory** to `client` (Vite is auto-detected) → **Deploy**.
+3. `client/vercel.json` serves the SPA **and** proxies `/api/*` to Render — replace the
+   `REPLACE-WITH-YOUR-RENDER-URL` placeholder in `rewrites[0].destination` with your
+   Render API URL, then back on Render set `lifeos-api → Environment → CLIENT_URL` and
+   `CORS_ORIGINS` to your Vercel URL (it redeploys automatically).
 
-### Render / Railway / Fly (PostgreSQL + API)
-
-1. Provision PostgreSQL and copy the connection string into `DATABASE_URL`.
-2. Apply schema: `psql <DATABASE_URL> -f database/schema.sql`.
-3. Deploy `server/` with build `npm run build` and start `npm start`.
-4. Set `NODE_ENV=production`, `MAIL_ENABLED=true` + SMTP creds, strong `JWT_SECRET`,
-   and the client origin in `CORS_ORIGINS` + `CLIENT_URL`.
-
-> In production the client needs `VITE_API_URL` pointing at the API and the server's
-> `CORS_ORIGINS` must list the client origin.
+> Free-tier notes: Render web services sleep after 15 min idle (first request takes ~50 s
+> to wake); Render's free PostgreSQL expires after 30 days — upgrade the plan or point
+> `DATABASE_URL` at a free provider such as Neon.
 
 ---
 
