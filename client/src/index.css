@@ -32,27 +32,33 @@
   }
 
   .dark {
-    --background: 240 12% 5%;
+    /* Deep midnight — near-black with a cool cast (#07080d direction) */
+    --background: 228 28% 4%;
     --foreground: 0 0% 97%;
-    --card: 240 8% 7%;
+    --card: 228 22% 6.5%;
     --card-foreground: 0 0% 97%;
-    --popover: 240 8% 8%;
+    --popover: 228 24% 7.5%;
     --popover-foreground: 0 0% 97%;
-    --primary: 239 78% 66%;
+    --primary: 258 90% 66%;
     --primary-foreground: 240 10% 5%;
-    --secondary: 240 6% 14%;
+    --secondary: 228 14% 12%;
     --secondary-foreground: 0 0% 96%;
-    --muted: 240 5% 13%;
-    --muted-foreground: 240 5% 62%;
-    --accent: 263 84% 69%;
-    --accent-foreground: 240 10% 4%;
+    --muted: 228 12% 11%;
+    --muted-foreground: 228 8% 62%;
+    --accent: 190 95% 60%;
+    --accent-foreground: 228 28% 6%;
     --destructive: 0 66% 56%;
     --destructive-foreground: 0 0% 100%;
-    --success: 152 70% 55%;
-    --warning: 36 90% 55%;
-    --border: 240 6% 16%;
-    --input: 240 6% 18%;
-    --ring: 248 78% 66%;
+    --success: 158 70% 52%;
+    --warning: 38 92% 55%;
+    --border: 228 14% 15%;
+    --input: 228 14% 17%;
+    --ring: 258 90% 66%;
+    /* Multi-accent system (used via hsl(var(--ai-*))) */
+    --ai-1: 258 90% 66%; /* violet — intelligence */
+    --ai-2: 190 95% 60%; /* cyan — information */
+    --ai-3: 217 91% 60%; /* blue — projects */
+    --ai-4: 158 70% 52%; /* emerald — success */
   }
 
   * {
@@ -137,6 +143,120 @@
     );
     background-size: 200% 100%;
   }
+
+  /* ——— LifeOS AI visual identity (§60) ——— */
+  .ai-gradient-text {
+    background-image: linear-gradient(100deg, hsl(var(--ai-1)), hsl(var(--ai-2)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase;
+    letter-spacing: 0.14em;
+    color: hsl(var(--muted-foreground));
+  }
+  .eyebrow-ai {
+    @apply eyebrow flex items-center gap-1.5;
+    color: hsl(var(--ai-1));
+  }
+  /* Flowing gradient line under AI cards (§12) */
+  .ai-line {
+    position: relative;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: hsl(var(--border));
+  }
+  .ai-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, hsl(var(--ai-1)), hsl(var(--ai-2)), transparent);
+    animation: ai-line-flow 2.6s ease-in-out infinite;
+  }
+
+  /* ——— Premium card system (§13) ——— */
+  .card-premium {
+    transition:
+      transform var(--ui, 260ms) cubic-bezier(0.22, 1, 0.36, 1),
+      border-color var(--ui, 260ms) ease,
+      box-shadow var(--ui, 260ms) ease;
+  }
+  .card-premium:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: hsl(var(--ai-1) / 0.45);
+    box-shadow:
+      0 0 0 1px hsl(var(--ai-1) / 0.18),
+      0 8px 32px -8px hsl(var(--ai-1) / 0.22),
+      0 24px 48px -24px rgb(0 0 0 / 0.5);
+  }
+  /* Signature hero glow (Next Best Action §11) */
+  .glow-hero {
+    position: relative;
+    border: 1px solid hsl(var(--ai-1) / 0.4);
+    background:
+      linear-gradient(hsl(var(--card) / 0.9), hsl(var(--card) / 0.9)) padding-box,
+      linear-gradient(120deg, hsl(var(--ai-1) / 0.5), hsl(var(--ai-2) / 0.4), hsl(var(--ai-1) / 0.5)) border-box;
+    border-color: transparent;
+    box-shadow:
+      0 0 40px -12px hsl(var(--ai-1) / 0.35),
+      0 24px 64px -24px rgb(0 0 0 / 0.55);
+  }
+
+  /* ——— Ambient living background (§7) ——— */
+  .ambient {
+    @apply pointer-events-none absolute inset-0 -z-10 overflow-hidden;
+  }
+  .ambient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, black 30%, transparent 75%);
+  }
+  .ambient::after {
+    content: '';
+    position: absolute;
+    top: -180px;
+    left: 50%;
+    width: 640px;
+    height: 420px;
+    transform: translateX(-50%);
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, hsl(var(--ai-1) / 0.16), transparent 70%);
+    filter: blur(60px);
+    animation: aurora-a 24s ease-in-out infinite;
+  }
+  .ambient-b {
+    position: absolute;
+    top: -60px;
+    right: -120px;
+    width: 380px;
+    height: 380px;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, hsl(var(--ai-2) / 0.12), transparent 70%);
+    filter: blur(56px);
+    animation: aurora-b 28s ease-in-out infinite;
+  }
+
+  /* ——— AI thinking dots (§16) ——— */
+  .ai-dots span {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 4px;
+    border-radius: 999px;
+    background: hsl(var(--ai-1));
+    animation: ai-dot 1.2s ease-in-out infinite;
+  }
+  .ai-dots span:nth-child(2) { animation-delay: 0.15s; background: hsl(var(--ai-2)); }
+  .ai-dots span:nth-child(3) { animation-delay: 0.3s; }
 }
 
 /* Respect reduced-motion preferences for CSS animations too */
@@ -183,12 +303,36 @@
 .animate-aurora-b { animation: aurora-b 26s ease-in-out infinite; }
 .animate-aurora-c { animation: aurora-c 30s ease-in-out infinite; }
 
+@keyframes ai-line-flow {
+  0% { transform: translate3d(-100%, 0, 0); }
+  60%, 100% { transform: translate3d(280%, 0, 0); }
+}
+@keyframes ai-dot {
+  0%, 60%, 100% { transform: translate3d(0, 0, 0); opacity: 0.5; }
+  30% { transform: translate3d(0, -4px, 0); opacity: 1; }
+}
+
+/* Motion tempo tokens (§58): micro 150ms · UI 260ms · ambient 22s+ */
+:root {
+  --micro: 150ms;
+  --ui: 260ms;
+  --ambient: 22s;
+}
+
 /* Disable the premium motion utilities under reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-aurora-a,
   .animate-aurora-b,
   .animate-aurora-c,
-  .animate-page-in {
+  .animate-page-in,
+  .ai-line::after,
+  .ai-dots span,
+  .ambient::after,
+  .ambient-b {
     animation: none !important;
+  }
+  .card-premium,
+  .card-premium:hover {
+    transform: none;
   }
 }

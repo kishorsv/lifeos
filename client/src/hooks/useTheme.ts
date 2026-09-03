@@ -21,7 +21,8 @@ function applyTheme(theme: Theme): void {
 export function useTheme() {
   const [theme, setThemeState] = useState<Theme>(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return (stored as Theme) || 'system';
+    // Dark is LifeOS's primary premium experience (PRD §4); system/light still selectable.
+    return (stored as Theme) || 'dark';
   });
 
   useEffect(() => {
