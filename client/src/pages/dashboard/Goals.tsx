@@ -77,7 +77,8 @@ export function Goals() {
         const g = await lifeApi.goals.update(editing.id, body);
         setItems((prev) => prev.map((p) => (p.id === g.id ? g : p)));
       } else {
-        setItems((prev) => [...prev, await lifeApi.goals.create(body)]);
+        const created = await lifeApi.goals.create(body);
+        setItems((prev) => [...prev, created]);
       }
       setOpen(false);
     } catch (err) {
@@ -193,7 +194,7 @@ function GoalCard({ goal, onEdit, onDelete }: { goal: Goal; onEdit: (g: Goal) =>
                 <Badge>{goal.priority}</Badge>
               </span>
             )}
-            {goal.category && <Badge variant="outline">{goal.category}</Badge>}
+            {goal.category && <Badge className="bg-transparent text-muted-foreground">{goal.category}</Badge>}
           </div>
           {goal.description && <CardDescription className="mt-1 line-clamp-2">{goal.description}</CardDescription>}
         </div>

@@ -11,6 +11,16 @@ const VerifyEmail = lazy(() => import('@/pages/VerifyEmail').then((m) => ({ defa
 const OAuthCallback = lazy(() => import('@/pages/OAuthCallback').then((m) => ({ default: m.OAuthCallback })));
 
 const Overview = lazy(() => import('@/pages/dashboard/Overview').then((m) => ({ default: m.Overview })));
+const Brain = lazy(() => import('@/pages/dashboard/Brain').then((m) => ({ default: m.Brain })));
+const Goals = lazy(() => import('@/pages/dashboard/Goals').then((m) => ({ default: m.Goals })));
+const Projects = lazy(() => import('@/pages/dashboard/Projects').then((m) => ({ default: m.Projects })));
+const Habits = lazy(() => import('@/pages/dashboard/Habits').then((m) => ({ default: m.Habits })));
+const CalendarPage = lazy(() => import('@/pages/dashboard/Calendar').then((m) => ({ default: m.Calendar })));
+const Notes = lazy(() => import('@/pages/dashboard/Notes').then((m) => ({ default: m.Notes })));
+const Ideas = lazy(() => import('@/pages/dashboard/Ideas').then((m) => ({ default: m.Ideas })));
+const Memory = lazy(() => import('@/pages/dashboard/Memory').then((m) => ({ default: m.Memory })));
+const People = lazy(() => import('@/pages/dashboard/People').then((m) => ({ default: m.People })));
+const Privacy = lazy(() => import('@/pages/dashboard/Privacy').then((m) => ({ default: m.Privacy })));
 const AnalyticsPage = lazy(() => import('@/pages/dashboard/Analytics').then((m) => ({ default: m.Analytics })));
 const Pipeline = lazy(() => import('@/pages/dashboard/Pipeline').then((m) => ({ default: m.Pipeline })));
 const TasksPage = lazy(() => import('@/pages/dashboard/Tasks').then((m) => ({ default: m.Tasks })));
@@ -103,6 +113,16 @@ export default function App() {
           <Route element={<RequireAuth />}>
             <Route path="/dashboard" element={<DashboardLayout />}>
               <Route index element={<Overview />} />
+              <Route path="brain" element={<Brain />} />
+              <Route path="goals" element={<Goals />} />
+              <Route path="projects" element={<Projects />} />
+              <Route path="habits" element={<Habits />} />
+              <Route path="calendar" element={<CalendarPage />} />
+              <Route path="notes" element={<Notes />} />
+              <Route path="ideas" element={<Ideas />} />
+              <Route path="memory" element={<Memory />} />
+              <Route path="people" element={<People />} />
+              <Route path="privacy" element={<Privacy />} />
               <Route path="analytics" element={<AnalyticsPage />} />
               <Route path="pipeline" element={<Pipeline />} />
               <Route path="tasks" element={<TasksPage />} />

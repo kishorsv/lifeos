@@ -2,7 +2,7 @@ import { useCallback, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { CalendarDays, Plus, Trash2, Pencil, MapPin } from 'lucide-react';
 import { PageHeader, EmptyState } from '@/components/dashboard/common';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input, Textarea } from '@/components/ui/input';
@@ -75,7 +75,8 @@ export function Calendar() {
         const ev = await lifeApi.events.update(editing.id, body);
         setItems((prev) => prev.map((x) => (x.id === ev.id ? ev : x)));
       } else {
-        setItems((prev) => [...prev, await lifeApi.events.create(body)]);
+        const created = await lifeApi.events.create(body);
+        setItems((prev) => [...prev, created]);
       }
       setOpen(false);
     } catch (err) {
@@ -185,13 +186,13 @@ function EventGroup({
   events,
   onEdit,
   onDelete,
-  emptyHint,
+  emptyHint = '',
 }: {
   title: string;
   events: CalendarEvent[];
   onEdit: (ev: CalendarEvent) => void;
   onDelete: (ev: CalendarEvent) => void;
-  emptyHint: string;
+  emptyHint?: string;
 }) {
   return (
     <section>
@@ -218,7 +219,7 @@ function EventGroup({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <CardTitle className="truncate text-sm">{ev.title}</CardTitle>
-                    {ev.kind && <Badge variant="outline">{ev.kind}</Badge>}
+                    {ev.kind && <Badge className="bg-transparent text-muted-foreground">{ev.kind}</Badge>}
                   </div>
                   <p className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
                     {ev.startsAt && <span>{formatDate(ev.startsAt)}</span>}

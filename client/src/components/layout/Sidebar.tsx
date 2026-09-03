@@ -10,6 +10,16 @@ import {
   Shield,
   LogOut,
   X,
+  Brain,
+  Target,
+  FolderKanban,
+  Repeat,
+  CalendarDays,
+  NotebookPen,
+  Lightbulb,
+  Users,
+  BrainCircuit,
+  ShieldCheck,
 } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { Avatar } from '@/components/ui/avatar';
@@ -20,12 +30,22 @@ import type { RouteKey } from '@/lib/prefetch';
 
 const items: { to: string; label: string; icon: typeof LayoutDashboard; end?: boolean; route: RouteKey }[] = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true, route: 'overview' },
-  { to: '/dashboard/analytics', label: 'Analytics', icon: BarChart3, route: 'analytics' },
+  { to: '/dashboard/brain', label: 'Brain', icon: Brain, route: 'brain' },
+  { to: '/dashboard/goals', label: 'Goals', icon: Target, route: 'goals' },
+  { to: '/dashboard/projects', label: 'Projects', icon: FolderKanban, route: 'projects' },
   { to: '/dashboard/pipeline', label: 'Pipeline', icon: KanbanSquare, route: 'pipeline' },
   { to: '/dashboard/tasks', label: 'Tasks', icon: CheckSquare, route: 'tasks' },
+  { to: '/dashboard/habits', label: 'Habits', icon: Repeat, route: 'habits' },
+  { to: '/dashboard/calendar', label: 'Calendar', icon: CalendarDays, route: 'calendar' },
+  { to: '/dashboard/notes', label: 'Notes', icon: NotebookPen, route: 'notes' },
+  { to: '/dashboard/ideas', label: 'Ideas', icon: Lightbulb, route: 'ideas' },
+  { to: '/dashboard/memory', label: 'Memory', icon: BrainCircuit, route: 'memory' },
+  { to: '/dashboard/people', label: 'People', icon: Users, route: 'people' },
   { to: '/dashboard/activity', label: 'Activity', icon: Activity, route: 'activity' },
+  { to: '/dashboard/analytics', label: 'Analytics', icon: BarChart3, route: 'analytics' },
   { to: '/dashboard/profile', label: 'Profile', icon: User, route: 'profile' },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings, route: 'settings' },
+  { to: '/dashboard/privacy', label: 'Privacy', icon: ShieldCheck, route: 'privacy' },
 ];
 
 export function Sidebar({ mobileOpen, onCloseMobile }: { mobileOpen: boolean; onCloseMobile: () => void }) {

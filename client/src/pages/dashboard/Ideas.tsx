@@ -63,7 +63,8 @@ export function Ideas() {
         const idea = await lifeApi.ideas.update(editing.id, body);
         setItems((prev) => prev.map((x) => (x.id === idea.id ? idea : x)));
       } else {
-        setItems((prev) => [...prev, await lifeApi.ideas.create(body)]);
+        const created = await lifeApi.ideas.create(body);
+        setItems((prev) => [...prev, created]);
       }
       setOpen(false);
     } catch (err) {
@@ -192,7 +193,7 @@ function IdeaCard({
           <CardTitle className="leading-snug">{idea.title}</CardTitle>
           <div className="mt-1.5 flex flex-wrap gap-1">
             {(idea.tags ?? []).map((t) => (
-              <Badge key={t} variant="outline" className="text-[10px]">#{t}</Badge>
+              <Badge key={t} className="bg-transparent text-[10px] text-muted-foreground">#{t}</Badge>
             ))}
           </div>
         </div>

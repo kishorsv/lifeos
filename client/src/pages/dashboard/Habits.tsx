@@ -72,7 +72,8 @@ export function Habits() {
         const h = await lifeApi.habits.update(editing.id, body);
         setItems((prev) => prev.map((x) => (x.id === h.id ? h : x)));
       } else {
-        setItems((prev) => [...prev, await lifeApi.habits.create(body)]);
+        const created = await lifeApi.habits.create(body);
+        setItems((prev) => [...prev, created]);
       }
       setOpen(false);
     } catch (err) {

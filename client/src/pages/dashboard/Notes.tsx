@@ -64,7 +64,8 @@ export function Notes() {
         const n = await lifeApi.notes.update(editing.id, body);
         setItems((prev) => prev.map((x) => (x.id === n.id ? n : x)));
       } else {
-        setItems((prev) => [...prev, await lifeApi.notes.create(body)]);
+        const created = await lifeApi.notes.create(body);
+        setItems((prev) => [...prev, created]);
       }
       setOpen(false);
     } catch (err) {
@@ -169,7 +170,7 @@ export function Notes() {
                 {n.content && <CardDescription className="line-clamp-4 whitespace-pre-wrap">{n.content}</CardDescription>}
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
                   {(n.tags ?? []).map((t) => (
-                    <Badge key={t} variant="outline" className="text-[10px]">#{t}</Badge>
+                    <Badge key={t} className="bg-transparent text-[10px] text-muted-foreground">#{t}</Badge>
                   ))}
                   <span className="ml-auto text-[10px] text-muted-foreground">{timeAgo(n.createdAt)}</span>
                 </div>

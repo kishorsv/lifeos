@@ -70,7 +70,8 @@ export function Projects() {
         const p = await lifeApi.projects.update(editing.id, body);
         setItems((prev) => prev.map((x) => (x.id === p.id ? p : x)));
       } else {
-        setItems((prev) => [...prev, await lifeApi.projects.create(body)]);
+        const created = await lifeApi.projects.create(body);
+        setItems((prev) => [...prev, created]);
       }
       setOpen(false);
     } catch (err) {
@@ -186,7 +187,7 @@ function ProjectCard({ project, onEdit, onDelete }: { project: Project; onEdit: 
                 <AlertTriangle className="h-3 w-3" /> overdue
               </span>
             )}
-            {risk === 'soon' && <Badge variant="outline">due in {daysLeft}d</Badge>}
+            {risk === 'soon' && <Badge className="bg-transparent text-muted-foreground">due in {daysLeft}d</Badge>}
           </div>
         </div>
         <div className="flex shrink-0 gap-1">

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BrainCircuit, Search, NotebookPen, Lightbulb, Users, FolderKanban, Loader2 } from 'lucide-react';
 import { PageHeader, EmptyState } from '@/components/dashboard/common';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { lifeApi } from '@/services/life';
@@ -154,12 +154,12 @@ export function Memory() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <CardTitle className="text-sm">{h.title}</CardTitle>
-                          <Badge variant="outline" className="text-[10px]">{meta.label}</Badge>
+                          <Badge className="bg-transparent text-[10px] text-muted-foreground">{meta.label}</Badge>
                         </div>
                         {h.detail && <CardDescription className="mt-0.5 line-clamp-2">{h.detail}</CardDescription>}
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                           {h.tags.map((t) => (
-                            <Badge key={t} variant="outline" className="text-[10px]">#{t}</Badge>
+                            <Badge key={t} className="bg-transparent text-[10px] text-muted-foreground">#{t}</Badge>
                           ))}
                           <span className="text-[10px] text-muted-foreground">{timeAgo(h.at)}</span>
                         </div>

@@ -1,10 +1,9 @@
-import { useCallback, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { Users, Plus, Trash2, Pencil, MessageSquarePlus, CalendarClock } from 'lucide-react';
 import { PageHeader, EmptyState } from '@/components/dashboard/common';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Input, Textarea } from '@/components/ui/input';
 import { lifeApi } from '@/services/life';
 import { errText, useCrudList, ListSkeleton, LoadError, Field, FormDialog } from '@/components/dashboard/v3shared';
@@ -71,7 +70,8 @@ export function People() {
         setItems((prev) => prev.map((x) => (x.id === p.id ? p : x)));
         if (selected?.id === p.id) setSelected(p);
       } else {
-        setItems((prev) => [...prev, await lifeApi.people.create(body)]);
+        const created = await lifeApi.people.create(body);
+        setItems((prev) => [...prev, created]);
       }
       setOpen(false);
     } catch (err) {
