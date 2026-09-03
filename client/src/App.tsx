@@ -21,6 +21,8 @@ const Ideas = lazy(() => import('@/pages/dashboard/Ideas').then((m) => ({ defaul
 const Memory = lazy(() => import('@/pages/dashboard/Memory').then((m) => ({ default: m.Memory })));
 const People = lazy(() => import('@/pages/dashboard/People').then((m) => ({ default: m.People })));
 const Privacy = lazy(() => import('@/pages/dashboard/Privacy').then((m) => ({ default: m.Privacy })));
+const LifeGraphPage = lazy(() => import('@/pages/dashboard/LifeGraph').then((m) => ({ default: m.LifeGraph })));
+const WhatIfPage = lazy(() => import('@/pages/dashboard/WhatIf').then((m) => ({ default: m.WhatIf })));
 const AnalyticsPage = lazy(() => import('@/pages/dashboard/Analytics').then((m) => ({ default: m.Analytics })));
 const Pipeline = lazy(() => import('@/pages/dashboard/Pipeline').then((m) => ({ default: m.Pipeline })));
 const TasksPage = lazy(() => import('@/pages/dashboard/Tasks').then((m) => ({ default: m.Tasks })));
@@ -115,6 +117,8 @@ export default function App() {
               <Route index element={<Overview />} />
               <Route path="brain" element={<Brain />} />
               <Route path="goals" element={<Goals />} />
+              <Route path="graph" element={<LifeGraphPage />} />
+              <Route path="whatif" element={<WhatIfPage />} />
               <Route path="projects" element={<Projects />} />
               <Route path="habits" element={<Habits />} />
               <Route path="calendar" element={<CalendarPage />} />

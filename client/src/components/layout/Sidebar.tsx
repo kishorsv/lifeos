@@ -20,6 +20,8 @@ import {
   Users,
   BrainCircuit,
   ShieldCheck,
+  Network,
+  FlaskConical,
 } from 'lucide-react';
 import { Logo } from '@/components/ui/logo';
 import { Avatar } from '@/components/ui/avatar';
@@ -32,6 +34,8 @@ const items: { to: string; label: string; icon: typeof LayoutDashboard; end?: bo
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true, route: 'overview' },
   { to: '/dashboard/brain', label: 'Brain', icon: Brain, route: 'brain' },
   { to: '/dashboard/goals', label: 'Goals', icon: Target, route: 'goals' },
+  { to: '/dashboard/graph', label: 'Life Graph', icon: Network, route: 'graph' },
+  { to: '/dashboard/whatif', label: 'What-If', icon: FlaskConical, route: 'whatif' },
   { to: '/dashboard/projects', label: 'Projects', icon: FolderKanban, route: 'projects' },
   { to: '/dashboard/pipeline', label: 'Pipeline', icon: KanbanSquare, route: 'pipeline' },
   { to: '/dashboard/tasks', label: 'Tasks', icon: CheckSquare, route: 'tasks' },

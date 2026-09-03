@@ -12,6 +12,7 @@ interface ChatMsg {
   role: 'user' | 'ai';
   text: string;
   actions?: CopilotAction[];
+  intent?: string;
   done?: boolean;
 }
 
@@ -41,7 +42,10 @@ export function Copilot() {
     setThinking(true);
     try {
       const reply: CopilotReply = await aiApi.chat(message);
-      setMsgs((m) => [...m, { role: 'ai', text: replyText(reply) || '…', actions: reply.actions }]);
+      setMsgs((m) => [
+        ...m,
+        { role: 'ai', text: replyText(reply) || '…', actions: reply.actions, intent: reply.intent },
+      ]);
     } catch (e) {
       toast.error(errText(e));
       setMsgs((m) => [...m, { role: 'ai', text: "I couldn't reach the server just now — try again in a moment." }]);
@@ -88,6 +92,11 @@ export function Copilot() {
                 }
               >
                 <p className="whitespace-pre-wrap leading-relaxed">{m.text}</p>
+                {m.intent && (
+                  <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    ✦ {m.intent}
+                  </span>
+                )}
                 {m.actions && m.actions.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {m.actions.map((a, j) => (
@@ -101,8 +110,17 @@ export function Copilot() {
             </div>
           ))}
           {thinking && (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="h-3.5 w-3.5 animate-spin" /> Thinking…
+            <div className="flex justify-start">
+              <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-secondary px-3.5 py-2.5 text-sm text-muted-foreground">
+                <p className="flex items-center gap-2">
+                  <span className="ai-dots" aria-hidden>
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  Analyzing your goals, tasks and calendar…
+                </p>
+              </div>
             </div>
           )}
           <div ref={endRef} />
