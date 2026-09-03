@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
+import { AlertTriangle } from 'lucide-react';
 import { Dialog } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -58,6 +59,7 @@ export function ListSkeleton({ rows = 3, className = 'h-24' }: { rows?: number; 
 export function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
     <EmptyState
+      icon={<AlertTriangle className="h-6 w-6" />}
       title="Couldn't load this section"
       description="Check your connection and try again."
       action={
