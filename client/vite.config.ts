@@ -11,9 +11,13 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Bind BOTH stacks — IPv4-only browsers were timing out when Vite bound ::1 only.
+    host: true,
+    strictPort: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:4000',
+        // Explicit IPv4 — avoids localhost → ::1 ambiguity for the proxy hop too.
+        target: 'http://127.0.0.1:4000',
         changeOrigin: true,
       },
     },
