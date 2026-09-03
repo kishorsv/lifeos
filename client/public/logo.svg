@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LifeOS">
+  <defs>
+    <linearGradient id="loGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.55" stop-color="#6d5bf0"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="loSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#loGrad)"/>
+  <rect width="64" height="64" rx="16" fill="url(#loSheen)"/>
+  <!-- Life Graph constellation: you → goals → branches -->
+  <g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.95">
+    <path d="M32 15 L32 32"/>
+    <path d="M32 32 L18.5 45.5"/>
+    <path d="M32 32 L45.5 45.5"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="32" cy="15" r="4.6"/>
+    <circle cx="32" cy="32" r="6"/>
+    <circle cx="18.5" cy="45.5" r="4.2"/>
+    <circle cx="45.5" cy="45.5" r="4.2"/>
+  </g>
+  <circle cx="32" cy="32" r="9.5" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.4"/>
+</svg>

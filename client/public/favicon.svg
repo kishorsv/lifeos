@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#4f46e5"/>
-  <path d="M9 22V10l7 7 7-7v12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.55" stop-color="#6d5bf0"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#fg)"/>
+  <g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.95">
+    <path d="M32 15 L32 32"/>
+    <path d="M32 32 L18.5 45.5"/>
+    <path d="M32 32 L45.5 45.5"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="32" cy="15" r="4.6"/>
+    <circle cx="32" cy="32" r="6"/>
+    <circle cx="18.5" cy="45.5" r="4.2"/>
+    <circle cx="45.5" cy="45.5" r="4.2"/>
+  </g>
 </svg>
