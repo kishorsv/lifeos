@@ -7,13 +7,14 @@
     <meta name="theme-color" content="#4f46e5" />
     <meta name="description" content="LifeOS — the premium productivity & CRM workspace. Manage deals, tasks, and analytics in one beautiful place." />
     <meta property="og:title" content="LifeOS — Work smarter. Close faster." />
+    <meta property="og:image" content="/logo.svg" />
     <meta property="og:description" content="The premium productivity & CRM workspace for modern teams." />
     <meta property="og:type" content="website" />
     <title>LifeOS — Premium Productivity & CRM</title>
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('lifeos-theme') || 'system';
+          var t = localStorage.getItem('lifeos-theme') || 'dark';
           var d = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           if (d) document.documentElement.classList.add('dark');
         } catch (e) {}
