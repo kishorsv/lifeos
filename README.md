@@ -108,7 +108,7 @@ npm run setup        # installs root + client + server deps
 npm run dev          # runs server (4000) + client (5173) together
 ```
 
-Open http://localhost:5173.
+Open lifeos-client-zept.vercel.app
 
 ### 5. Seed demo data (optional)
 
