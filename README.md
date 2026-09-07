@@ -108,7 +108,9 @@ npm run setup        # installs root + client + server deps
 npm run dev          # runs server (4000) + client (5173) together
 ```
 
-Open lifeos-client-zept.vercel.app
+## 🚀 Live Demo
+
+[Live Demo](https://lifeos-client-zept.vercel.app/)
 
 ### 5. Seed demo data (optional)
 
@@ -222,7 +224,7 @@ plus an httpOnly `refresh_token` cookie scoped to `/api/auth`.
 > to wake); Render's free PostgreSQL expires after 30 days — upgrade the plan or point
 > `DATABASE_URL` at a free provider such as Neon.
 
---- Open : lifeos-client-zept.vercel.app
+--- 
 
 ## 🔒 Security Checklist
 
