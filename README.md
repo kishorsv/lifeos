@@ -222,7 +222,7 @@ plus an httpOnly `refresh_token` cookie scoped to `/api/auth`.
 > to wake); Render's free PostgreSQL expires after 30 days — upgrade the plan or point
 > `DATABASE_URL` at a free provider such as Neon.
 
----
+--- Open : lifeos-client-zept.vercel.app
 
 ## 🔒 Security Checklist
 
